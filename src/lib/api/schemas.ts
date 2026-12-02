@@ -18,3 +18,7 @@ export const websitePostsSchema = z.object({
   postsPerPlatform: z.number().int().min(1).max(3).default(1),
   instructions: z.string().trim().max(1000).optional(),
 });
+
+export const marketingDaySchema = z.object({
+  topic: z.string().trim().min(2, "Bitte ein Thema angeben.").max(200),
+});

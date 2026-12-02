@@ -17,5 +17,13 @@
     "resultError": "Ergebnis / Fehler",
     "empty": "Noch keine Agent-Läufe.",
     "completed": "Abgeschlossen"
+  },
+  "marketingDay": {
+    "title": "Marketing-Tag starten",
+    "placeholder": "Thema, z. B. KI im Marketing",
+    "start": "Starten",
+    "running": "Läuft …",
+    "hint": "Läuft ein Marketing-Tag mit 36 Agenten. Ergebnisse sind Entwürfe, es wird nichts veröffentlicht.",
+    "error": "Fehlgeschlagen"
   }
 }

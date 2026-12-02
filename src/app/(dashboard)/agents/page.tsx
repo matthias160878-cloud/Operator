@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/db";
 import { getCurrentWorkspaceId } from "@/lib/workspace";
 import { AGENTS } from "@/lib/agents/types";
+import { MarketingDayButton } from "@/components/agents/MarketingDayButton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,8 @@ export default async function AgentsPage() {
         <h1 className="text-xl font-semibold text-foreground">{t("title")}</h1>
         <p className="mt-1 text-sm text-muted">{t("description")}</p>
       </div>
+
+      <MarketingDayButton />
 
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">

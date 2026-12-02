@@ -17,5 +17,13 @@
     "resultError": "Resultado / error",
     "empty": "Todavía no hay ejecuciones de agentes.",
     "completed": "Completado"
+  },
+  "marketingDay": {
+    "title": "Iniciar día de marketing",
+    "placeholder": "Tema, p. ej. IA en marketing",
+    "start": "Iniciar",
+    "running": "En curso …",
+    "hint": "Ejecuta un día de marketing con 36 agentes. Los resultados son borradores; no se publica nada.",
+    "error": "Error"
   }
 }

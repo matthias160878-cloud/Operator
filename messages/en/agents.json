@@ -17,5 +17,13 @@
     "resultError": "Result / error",
     "empty": "No agent runs yet.",
     "completed": "Completed"
+  },
+  "marketingDay": {
+    "title": "Start marketing day",
+    "placeholder": "Topic, e.g. AI in marketing",
+    "start": "Start",
+    "running": "Running …",
+    "hint": "Runs a marketing day with 36 agents. Results are drafts; nothing is published.",
+    "error": "Failed"
   }
 }

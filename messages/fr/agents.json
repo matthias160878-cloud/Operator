@@ -17,5 +17,13 @@
     "resultError": "Résultat / erreur",
     "empty": "Aucune exécution d'agent pour l'instant.",
     "completed": "Terminé"
+  },
+  "marketingDay": {
+    "title": "Lancer la journée marketing",
+    "placeholder": "Sujet, p. ex. IA en marketing",
+    "start": "Lancer",
+    "running": "En cours …",
+    "hint": "Lance une journée marketing avec 36 agents. Les résultats sont des brouillons ; rien n'est publié.",
+    "error": "Échec"
   }
 }

@@ -59,6 +59,7 @@ Agenten- und API-Dokumentation: siehe [`README-SOCIAL-MEDIA.md`](README-SOCIAL-M
   (env-basierte Statusprüfung), `video/` (Provider-Abstraktion + Format
   Manager), `web/` (sicherer Website-Abruf + HTML-Extraktion), `db.ts`
   (Prisma-Client), `workspace.ts`, `brand.ts`, `mediaStorage.ts`.
+- `src/lib/agents/marketingTeam.ts`, `marketingDay.ts` — Marketing-Team: 36 Agenten insgesamt (19 ursprüngliche + 17 neue). `runMarketingDay()` führt 5 Phasen nacheinander aus (Agenten pro Phase parallel), nur Entwürfe, keine Veröffentlichung. Route `POST /api/marketing-day`, Start-Button im Agent Monitor (PR #47).
 - `src/mcp/server.mts` — MCP-Server (stdio), der die Agenten als Tools
   bereitstellt (`npm run mcp`, Registrierung über `.mcp.json`).
 - `prisma/schema.prisma` — Datenmodell (SQLite standardmäßig,

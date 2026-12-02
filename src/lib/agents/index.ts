@@ -28,3 +28,5 @@ export { generateReplyDraft, approveAndSend } from "@/lib/agents/messageAgent";
 export { generateSocialPostsFromWebsite } from "@/lib/agents/websiteSocialAgent";
 export { analyzeWebsite } from "@/lib/agents/seoAgent";
 export { triageInbox, draftPendingReplies, recordInboundMessage } from "@/lib/agents/inboxAgent";
+export { runMarketingAgent, MARKETING_AGENT_KEYS } from "@/lib/agents/marketingTeam";
+export { runMarketingDay } from "@/lib/agents/marketingDay";

@@ -17,7 +17,24 @@ export type AgentKey =
   | "message"
   | "website-social"
   | "seo"
-  | "inbox";
+  | "inbox"
+  | "brand-strategy"
+  | "persona"
+  | "competitor"
+  | "campaign-planner"
+  | "blog"
+  | "newsletter"
+  | "graphic"
+  | "ad-copy"
+  | "ad-targeting"
+  | "keyword"
+  | "backlink-pr"
+  | "brand-voice-check"
+  | "fact-check"
+  | "repurpose"
+  | "calendar"
+  | "ab-test"
+  | "weekly-report";
 
 export interface AgentDefinition {
   key: AgentKey;
@@ -120,6 +137,91 @@ export const AGENTS: AgentDefinition[] = [
     key: "inbox",
     name: "InboxAgent",
     description: "Sortiert Kundennachrichten aller Plattformen nach Dringlichkeit und erstellt Antwortentwürfe.",
+  },
+  {
+    key: "brand-strategy",
+    name: "BrandStrategyAgent",
+    description: "Leitet Positionierung, Tonalität und Kernbotschaften aus Brand DNA und Thema ab.",
+  },
+  {
+    key: "persona",
+    name: "PersonaAgent",
+    description: "Beschreibt Zielgruppen-Personas mit Bedürfnissen, Einwänden und Kanälen.",
+  },
+  {
+    key: "competitor",
+    name: "CompetitorAgent",
+    description: "Fasst Wettbewerber-Ansätze und Lücken für ein Thema zusammen.",
+  },
+  {
+    key: "campaign-planner",
+    name: "CampaignPlannerAgent",
+    description: "Plant Kampagnenziele und einen Wochenplan über Kanäle.",
+  },
+  {
+    key: "blog",
+    name: "BlogAgent",
+    description: "Schreibt Blog-Artikel-Entwürfe mit Gliederung aus einem Thema.",
+  },
+  {
+    key: "newsletter",
+    name: "NewsletterAgent",
+    description: "Entwirft Newsletter und E-Mail-Flows.",
+  },
+  {
+    key: "graphic",
+    name: "GraphicAgent",
+    description: "Entwirft Grafik-Konzepte für Posts und Karussells.",
+  },
+  {
+    key: "ad-copy",
+    name: "AdCopyAgent",
+    description: "Erstellt Anzeigentexte in mehreren Varianten.",
+  },
+  {
+    key: "ad-targeting",
+    name: "AdTargetingAgent",
+    description: "Schlägt Zielgruppen-Targeting und Tagesbudget für Anzeigen vor.",
+  },
+  {
+    key: "keyword",
+    name: "KeywordAgent",
+    description: "Findet Keyword-Cluster und Suchintentionen.",
+  },
+  {
+    key: "backlink-pr",
+    name: "BacklinkPrAgent",
+    description: "Sammelt PR- und Backlink-Ansätze als Outreach-Liste.",
+  },
+  {
+    key: "brand-voice-check",
+    name: "BrandVoiceCheckAgent",
+    description: "Prüft Texte gegen Tonalität und Regeln der Brand DNA.",
+  },
+  {
+    key: "fact-check",
+    name: "FactCheckAgent",
+    description: "Markiert prüfbare Aussagen, Zahlen und rechtlich heikle Formulierungen.",
+  },
+  {
+    key: "repurpose",
+    name: "RepurposeAgent",
+    description: "Verwandelt einen Inhalt in mehrere Plattform-Formate.",
+  },
+  {
+    key: "calendar",
+    name: "CalendarAgent",
+    description: "Verteilt Inhalte auf Posting-Termine.",
+  },
+  {
+    key: "ab-test",
+    name: "AbTestAgent",
+    description: "Plant A/B-Tests für Hooks, Titel und Anzeigen.",
+  },
+  {
+    key: "weekly-report",
+    name: "WeeklyReportAgent",
+    description: "Fasst die Woche als Bericht mit nächsten Schritten zusammen.",
   },
 ];
 

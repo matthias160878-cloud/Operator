@@ -16,10 +16,10 @@ export async function GET(request: Request) {
       return NextResponse.redirect(new URL("/buy", request.url));
     }
 
-    const license = await activateLicenseFromSession(session);
+    const { token } = await activateLicenseFromSession(session, { issueToken: true });
 
     const response = NextResponse.redirect(new URL("/schulung?willkommen=1", request.url));
-    response.cookies.set(ACCESS_COOKIE_NAME, license.unlockToken, {
+    response.cookies.set(ACCESS_COOKIE_NAME, token as string, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",

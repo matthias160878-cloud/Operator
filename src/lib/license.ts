@@ -8,17 +8,29 @@ export function generateUnlockToken(): string {
   return crypto.randomBytes(24).toString("hex");
 }
 
+/** In der Datenbank steht nur der SHA-256-Hash des Tokens, nie das Token selbst. */
+export function hashUnlockToken(token: string): string {
+  return crypto.createHash("sha256").update(token).digest("hex");
+}
+
 /**
  * Legt aus einer abgeschlossenen Stripe-Checkout-Session einen License-
  * Datensatz an (oder aktualisiert ihn) — idempotent, damit Webhook und
  * Success-Redirect sich nicht in die Quere kommen, egal welcher zuerst
  * ankommt.
+ *
+ * Gespeichert wird nur der Hash des Freischalt-Tokens. Das Klartext-Token
+ * wird deshalb nur zurückgegeben, wenn `issueToken` gesetzt ist (Success-
+ * Redirect, der es als Cookie ausliefert); dabei wird ein vorhandenes Token
+ * durch ein neues ersetzt. Der Webhook lässt ein vorhandenes Token unberührt.
  */
-export async function activateLicenseFromSession(session: Stripe.Checkout.Session) {
+export async function activateLicenseFromSession(
+  session: Stripe.Checkout.Session,
+  options: { issueToken?: boolean } = {},
+) {
   const existing = await prisma.license.findUnique({
     where: { stripeCheckoutSessionId: session.id },
   });
-  const unlockToken = existing?.unlockToken ?? generateUnlockToken();
   const status = session.payment_status === "paid" ? "ACTIVE" : "PENDING";
 
   const data = {
@@ -31,9 +43,15 @@ export async function activateLicenseFromSession(session: Stripe.Checkout.Sessio
     currency: session.currency ?? "eur",
   } as const;
 
-  return prisma.license.upsert({
+  const token = existing && !options.issueToken ? null : generateUnlockToken();
+  const license = await prisma.license.upsert({
     where: { stripeCheckoutSessionId: session.id },
-    update: data,
-    create: { unlockToken, stripeCheckoutSessionId: session.id, ...data },
+    update: token ? { ...data, unlockToken: hashUnlockToken(token) } : data,
+    create: {
+      unlockToken: hashUnlockToken(token ?? generateUnlockToken()),
+      stripeCheckoutSessionId: session.id,
+      ...data,
+    },
   });
+  return { license, token };
 }

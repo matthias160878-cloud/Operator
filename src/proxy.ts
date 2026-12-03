@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
-import { ACCESS_COOKIE_NAME } from "@/lib/license";
+import { ACCESS_COOKIE_NAME, hashUnlockToken } from "@/lib/license";
 
 /**
  * Zugriffsschutz für die komplette Anwendung (Abschnitt "Lizenzierung").
@@ -50,7 +50,7 @@ export async function proxy(request: NextRequest) {
       return NextResponse.next();
     }
     if (!cookie.startsWith("owner:")) {
-      const license = await prisma.license.findUnique({ where: { unlockToken: cookie } });
+      const license = await prisma.license.findUnique({ where: { unlockToken: hashUnlockToken(cookie) } });
       if (license && license.status === "ACTIVE") {
         return NextResponse.next();
       }

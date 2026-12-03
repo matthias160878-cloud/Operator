@@ -516,7 +516,7 @@ model Message {
 // middleware.ts) und braucht keinen License-Datensatz.
 model License {
   id                      String        @id @default(cuid())
-  unlockToken             String        @unique
+  unlockToken             String        @unique // SHA-256-Hash des Tokens (siehe src/lib/license.ts), nie das Klartext-Token
   status                  LicenseStatus @default(PENDING)
   customerEmail           String        @default("")
   stripeCheckoutSessionId String        @unique
